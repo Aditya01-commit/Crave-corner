@@ -1,5 +1,4 @@
 # Crave-corner
-# Crave Corner
 
 Crave Corner is a responsive food ordering website demo built with plain HTML, CSS, and JavaScript. Visitors can browse separate food categories, search for dishes, add items to a shopping cart, adjust quantities, and see the cart total update.
 
