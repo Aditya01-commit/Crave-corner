@@ -1,48 +1,53 @@
-# Crave-corner
+# Crave Corner
 
-Crave Corner is a responsive food ordering website demo built with plain HTML, CSS, and JavaScript. Visitors can browse separate food categories, search for dishes, add items to a shopping cart, adjust quantities, and see the cart total update.
-
-> **Project tagline:** Crave it. Click it. Enjoy it.
+A responsive, front-end restaurant menu demo. Browse dishes by category, search the menu, get suggestions based on a craving, and build a shopping bag with combo deals.
 
 ## Features
 
-- Separate menus for main course, junk food, healthy food, drinks, and sweets
-- Search dishes by name or description
-- Add dishes to the cart and increase or decrease quantities
-- Automatically calculate the cart item count and subtotal
-- Save the cart in the browser with `localStorage`
+- Six menu categories: Main course, Junk food, Healthy, Drinks, Sweets, and Combos
+- Search within each category
+- Craving picker with suggested dishes
+- Dish cards with photos, descriptions, prices, and add-to-bag buttons
+- Combo cards that show a photo for each included item
+- Shopping bag with quantity controls, subtotal, and a meal deal discount
+- Cart contents saved in browser local storage
 - Responsive layout for desktop and mobile screens
-- Food photographs loaded from Unsplash
-- No framework, build tools, or external data API required
 
-## Pages
+## Run locally
 
-| Page | Menu |
+No build step or package installation is required.
+
+1. Download or clone this repository.
+2. Open `index.html` in a web browser.
+
+For a local web server, you can also run:
+
+```bash
+python -m http.server 8000
+```
+
+Then open [http://localhost:8000](http://localhost:8000).
+
+## Project files
+
+| File | Purpose |
 | --- | --- |
-| `index.html` | Home page and category chooser |
-| `main-course.html` | Main course dishes |
-| `junk-food.html` | Burgers, pizza, and fries |
-| `healthy.html` | Salads and grain bowls |
-| `drinks.html` | Coffee, tea, and shakes |
-| `sweets.html` | Cakes, tarts, and cheesecake |
+| `index.html` | Home page, craving picker, and category links |
+| `main-course.html` | Main course menu |
+| `junk-food.html` | Junk food menu |
+| `healthy.html` | Healthy menu |
+| `drinks.html` | Drinks menu |
+| `sweets.html` | Sweets menu |
+| `combos.html` | Combo menu |
+| `style.css` | Shared layout, styling, and responsive rules |
+| `script.js` | Dish data, menu rendering, search, cart, and combo logic |
 
+## Update the menu
 
-## Run the project
+Menu items are stored in the `dishes` array near the top of `script.js`. Each dish has an ID, name, category, price, tag, description, and image URL. Combo dishes use an `includes` array containing the IDs of the dishes in that combo.
 
-1. Download or clone the repository.
-2. Keep all the HTML files, `style.css`, and `script.js` together in the same folder.
-3. Open `index.html` in a web browser.
+## Notes
 
-The menu photos and Google Fonts are loaded online, so an internet connection is needed to display them. The cart itself runs in the browser and does not require an account or server.
-
-## How it works
-
-- **HTML** provides the page structure, category links, dish grid, and cart drawer.
-- **CSS** defines the visual style and changes the layout for smaller screens.
-- **JavaScript** stores the dish data, displays the dishes for the current category, handles search and cart actions, calculates totals, and saves the cart in `localStorage`.
-
-Each category page sets its category on the `<body>` element. The shared JavaScript reads that value and displays only dishes belonging to that category.
-
-## Demo checkout
-
-The checkout button displays a demo message. This project does not process payments or send orders to a restaurant.
+- Checkout is a demo interaction; it does not process payments or create orders.
+- Menu photos are loaded from Unsplash, and the display fonts are loaded from Google Fonts, so an internet connection is needed for those assets.
+- Prices are shown in US dollars.
